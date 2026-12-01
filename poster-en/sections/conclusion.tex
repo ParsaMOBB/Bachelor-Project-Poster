@@ -1,0 +1,21 @@
+\newcommand{\ConclusionContent}{%
+\code{awtr} reads an Afra \code{TTS}, hides interactions outside the observable set, and returns the quotient together with a mapping from every input state to its class.
+
+\vspace{1.15cm}
+{\bfseries\fontsize{22}{27}\selectfont Use cases\par}
+
+{\fontsize{17}{22}\selectfont
+\PosterLead{Reading a \code{TTS} by eye.} The original diagram quickly becomes unreadable. The reduced diagram keeps the same observable behaviour in a picture that can be followed.\par
+\PosterLead{Implementation and specification.} If the reduction is applied \code{on the fly}, while the state space is generated, two Rebeca models --- one as \code{Implementation}, one as \code{Specification} --- can be compared on the interactions that matter.\par}
+
+\vspace{1.7cm}
+\PosterHighlight[PosterBlue]{%
+The reduction currently runs \emph{after} the \code{TTS} has been built. State-space explosion during generation therefore remains. What the tool offers is a smaller generated model.}
+
+\vspace{1.45cm}
+{\bfseries\fontsize{22}{27}\selectfont Next steps\par}
+
+{\fontsize{17}{22}\selectfont
+\PosterLead{An Afra plug-in.} An in-process adapter and a command inside Afra, so the model reaches the reducer without an intermediate file and the result is seen in the same environment.\par
+\PosterLead{Reduction during generation.} Apply the reduction while the state space is built. That is what opens a direct comparison of two models.\par
+\PosterLead{Uniqueness of the quotient.} The quotient is currently only \emph{verified}. Proving that, for one observable set, it is unique up to isomorphism is still open.\par}}

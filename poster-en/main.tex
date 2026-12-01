@@ -1,0 +1,39 @@
+% !TeX program = xelatex
+\documentclass{english-poster}
+\input{config}
+\input{sections/introduction}
+\input{sections/method}
+\input{sections/results}
+\input{sections/conclusion}
+\input{sections/references}
+\newlength\ColLeft
+\newlength\ColRight
+\begin{document}
+\PosterBackground
+\PosterHeader
+
+% English is read from the left, so the introduction is the top-left panel.
+% The Persian poster puts that panel on the top right for the same reason.
+% The last panel of each column is stretched to \PosterColumnBottom so the
+% two columns finish together; the references band sits under both.
+\setlength\ColLeft{10.15cm}
+\setlength\ColRight{10.15cm}
+\newcommand{\PosterColumnBottom}{74.15cm}
+
+\PosterAutoBlock[23]{Introduction}
+  {1.30cm}{\ColLeft}{27.75cm}{\IntroductionContent}%
+\addtolength\ColLeft{\PosterBlockHeight}\addtolength\ColLeft{.40cm}
+\PosterAutoBlockTo[24]{Method}
+  {1.30cm}{\ColLeft}{\PosterColumnBottom}{27.75cm}{\MethodContent}
+
+\PosterAutoBlock[20]{Results}
+  {30.05cm}{\ColRight}{28.05cm}{\ResultsContent}%
+\addtolength\ColRight{\PosterBlockHeight}\addtolength\ColRight{.40cm}
+\PosterAutoBlockTo[26]{Conclusion}
+  {30.05cm}{\ColRight}{\PosterColumnBottom}{28.05cm}{\ConclusionContent}
+
+\renewcommand{\PosterTitleSize}{28}%
+\PosterAutoBlockBottom[13]{Key references}
+  {1.30cm}{1.05cm}{56.75cm}{\ReferencesContent}
+\null
+\end{document}

@@ -1,0 +1,49 @@
+\newcommand{\ResultsContent}{%
+\PosterHighlight[PosterGreen]{%
+\PosterLead{What the examples showed.} On average about \textbf{60\%} of the states were removed, and different descriptions of one behaviour --- of very different sizes --- reached the same quotient.
+\vspace{.08cm}\par
+This does not prove that a minimal quotient is unique under this relation, or that what the tool builds is minimal. It is evidence that pursuing that proof is worth the work.}
+
+{\bfseries\fontsize{20}{25}\selectfont Two equivalent descriptions and their common quotient\par}
+\vspace{.06cm}
+
+Only \code{mood.LAUGH} and \code{mood.CRY} are observable. \code{mood1} splits the wait into two steps and puts a hidden message between them; \code{mood2} spends the same period as one segment.
+
+\vspace{.12cm}
+\begin{center}
+\begin{minipage}[b]{8.4cm}
+  \centering
+  \includegraphics[width=8.4cm]{assets/figures/mood1.pdf}\par
+  \vspace{.08cm}
+  {\fontsize{16}{20}\selectfont\color{PosterPurple}\bfseries\code{mood1}\par}
+  {\fontsize{14.5}{18}\selectfont 10 states, 12 transitions\par}
+\end{minipage}%
+\hfill
+\begin{minipage}[b]{1.3cm}
+  \centering
+  {\fontsize{28}{32}\selectfont\color{PosterPurple}$\approx$\par}
+  \vspace{3.2cm}
+\end{minipage}%
+\hfill
+\begin{minipage}[b]{12.4cm}
+  \centering
+  \includegraphics[width=12.4cm]{assets/figures/mood2.pdf}\par
+  \vspace{.08cm}
+  {\fontsize{16}{20}\selectfont\color{PosterPurple}\bfseries\code{mood2}\par}
+  {\fontsize{14.5}{18}\selectfont 6 states, 8 transitions\par}
+\end{minipage}
+\end{center}
+
+\vspace{.10cm}
+{\centering
+{\fontsize{16}{20}\selectfont\color{PosterGreen}\bfseries
+ $\downarrow$\ Both reduce to this one model\par}
+\vspace{.06cm}
+\includegraphics[width=12.4cm]{assets/figures/mood-quotient.pdf}\par
+\vspace{.06cm}
+{\fontsize{16}{20}\selectfont\color{PosterGreen}\bfseries Verified quotient\par}
+{\fontsize{14.5}{18}\selectfont 5 states, 6 transitions\par}}
+
+\vspace{.10cm}
+{\centering\fontsize{15}{19}\selectfont
+Thick red edges are elapsed time, and $\tau$ is a hidden internal action. How much is removed depends on the observable set: the fewer actions are observable, the greater the reduction.\par}}

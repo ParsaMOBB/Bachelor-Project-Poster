@@ -1,36 +1,25 @@
-# my-poster
+# Tehran poster — Weak timed bisimulation reduction
 
-<div dir="rtl">
+A1 poster for the bachelor's project **“Weak Timed Bisimulation Reduction of Rebeca Semantic Models.”** The English source is in [`poster-en/`](poster-en/); the original Persian source remains in the repository root. A Persian README is available as [`README.fa.md`](README.fa.md).
 
-پوستر A1 پروژهٔ کارشناسی **«کاهش مدل معنایی ربکا با استفاده از رابطهٔ
-شبیه‌سازی دوسویهٔ ضعیف زمان‌دار»**.
+- Student: Amirparsa Moayed
+- Supervisor: Dr. Fatemeh Ghassemi
+- School of Electrical and Computer Engineering, University of Tehran
+- September 2026
 
-- دانشجو: امیرپارسا مؤید
-- استاد راهنما: دکتر فاطمه قاسمی
-- دانشکدهٔ مهندسی برق و کامپیوتر، پردیس دانشکده‌های فنی، دانشگاه تهران
-- شهریور ۱۴۰۵
+The Persian poster is based on the [`tehran-poster`](https://github.com/ParsaMOBB/ut-poster) template. Project-specific additions are kept in `poster-extras.tex`. The English poster is a separate left-to-right source in `poster-en/`; it uses TeX Gyre Heros and does not load the Persian class or fonts.
 
-پوستر بر پایهٔ قالب [tehran-poster](https://github.com/ParsaMOBB/ut-poster)
-ساخته شده است. کلاس قالب دست‌نخورده باقی مانده و افزوده‌های این پروژه در
-`poster-extras.tex` جمع شده‌اند تا به‌روزرسانی قالب ساده بماند.
-
-</div>
-
-The poster presents **awtr**, a verified weak-timed-bisimilarity reducer for
-Afra/RMC Timed Rebeca `.statespace` exports. The implementation and its
-evaluation data live in
-[AfraWeakTimedReduction](https://github.com/ParsaMOBB/AfraWeakTimedReduction).
+The poster presents **awtr**, a verified weak-timed-bisimilarity reducer for Afra/RMC Timed Rebeca `.statespace` exports. The implementation and its evaluation data live in [AfraWeakTimedReduction](https://github.com/ParsaMOBB/AfraWeakTimedReduction).
 
 <p align="center">
-  <img src="assets/poster-preview.png" width="100%" alt="A1 poster: کاهش مدل معنایی ربکا با استفاده از رابطهٔ شبیه‌سازی دوسویهٔ ضعیف زمان‌دار">
+  <img src="assets/poster-preview-en.png" width="100%" alt="English A1 poster: Weak Timed Bisimulation Reduction of Rebeca Semantic Models">
 </p>
 
 ## Build
 
 ```bash
-./build.sh          # -> build/main.pdf, and refreshes assets/poster-preview.png
+./build.sh                   # Persian poster: build/main.pdf, refreshes assets/poster-preview.png
+(cd poster-en && ./build.sh) # English poster: poster-en/build/main.pdf, refreshes assets/poster-preview-en.png
 ```
 
-Requires XeLaTeX and `latexmk`. All fonts are bundled under `fonts/`, so no
-system font installation is needed. Every push also builds the poster in CI and
-uploads the PDF as a workflow artifact.
+XeLaTeX and `latexmk` are required. The Persian fonts are bundled under `fonts/`. The English poster bundles TeX Gyre Heros under `poster-en/fonts/` and reuses the figures and logos through `poster-en/assets`. Every push builds the Persian poster in CI and uploads the PDF as a workflow artifact.

@@ -1,0 +1,16 @@
+\newcommand{\IntroductionContent}{%
+For an anti-lock brake or an industrial controller, a correct answer that arrives late is not a correct answer. Ordinary testing is not enough for these systems: each test sees one execution, while correctness depends on the order of events and on \emph{when} they occur.
+
+\textbf{Model checking} examines every behaviour of a model instead of sampling a few runs. One of its main uses is \emph{comparing two models}: whether an \code{Implementation} has the behaviour a \code{Specification} describes. The cost of that coverage is a state space that grows quickly. What that growth produces is a very large timed transition system (\code{TTS}).
+
+\PosterHighlight[PosterPurple]{%
+\textbf{Weak timed bisimulation} is a two-way relation on states. Both directions must hold, and the states that are reached must stay in the relation.
+\vspace{.08cm}\par
+\PosterLead{Action.} If one state performs an observable action $a$, the other must be able to perform $a$, with any number of internal $\tau$ steps before and after it ($\overset{a}{\Longrightarrow}$).\par
+\PosterLead{Time.} If $d$ time units pass in one state, the other must have an execution of total duration $d$ with no observable action ($\overset{d}{\Longrightarrow}$).}
+
+The actor language \code{Rebeca} and the \code{Afra} environment are built for these systems. Afra generates and displays the \code{TTS} of a \code{Timed Rebeca} model, but it did not give the user a tool that reduces that \code{TTS} under weak timed bisimulation.
+
+\vspace{.06cm}
+{\fontsize{18}{23}\selectfont
+\PosterLead{This project.} \code{awtr} reads Afra's \code{TTS} and reduces it, under weak timed bisimulation, for the interactions the user marks as observable. It does not stop the state space from growing while the model is generated. It makes the generated \code{TTS} smaller, so that the generated model can be analysed. No such tool was available to Rebeca and Afra users.\par}}

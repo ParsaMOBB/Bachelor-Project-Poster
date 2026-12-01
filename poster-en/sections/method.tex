@@ -1,0 +1,74 @@
+% The pipeline is read left to right, then the second row left to right.
+% Chip centres are 8.15cm apart and each chip is 7.35cm wide, which fits the
+% column once the panel padding is subtracted.
+\newcommand{\StageChip}[4]{%
+  \node[
+    anchor=center,
+    rounded corners=.22cm,
+    fill=PosterPurple!#4,
+    text=white,
+    minimum width=7.35cm,
+    minimum height=2.15cm,
+    inner sep=.08cm
+  ] (#1) at (#2)
+    {\begin{minipage}{6.9cm}\centering\fontsize{16}{19.5}\selectfont #3\par\end{minipage}};
+}
+\newcommand{\TTSRow}[2]{%
+  \begin{minipage}[c]{2.15cm}%
+    \raggedright\fontsize{15}{18}\selectfont\bfseries #1%
+  \end{minipage}%
+  \begin{minipage}[c]{22.4cm}%
+    \includegraphics[height=2.65cm]{#2}%
+  \end{minipage}%
+}
+
+\newcommand{\MethodContent}{%
+The input is an unmodified Afra \code{.statespace} file. The user gives the \emph{observable set}. Every other interaction becomes an internal step $\tau$.
+
+\vspace{.28cm}
+\begin{center}
+\begin{tikzpicture}[>=stealth,line width=1.15pt]
+  \useasboundingbox (-12.05,-3.95) rectangle (12.05,1.25);
+  \StageChip{s1}{-8.15,0}{\textbf{1}\enspace Read the Afra\\[-.08cm]\code{.statespace}}{100}
+  \StageChip{s2}{0,0}{\textbf{2}\enspace Hide interactions\\[-.08cm]outside the set}{82}
+  \StageChip{s3}{8.15,0}{\textbf{3}\enspace Split timed edges\\[-.08cm]into unit steps}{64}
+  \StageChip{s4}{-8.15,-2.70}{\textbf{4}\enspace Refine the partition\\[-.08cm]until it is stable}{48}
+  \StageChip{s5}{0,-2.70}{\textbf{5}\enspace Build the quotient\\[-.08cm]and compress time}{34}
+  \node[
+    anchor=center,rounded corners=.22cm,fill=PosterGreen,text=white,
+    minimum width=7.35cm,minimum height=2.15cm,inner sep=.08cm
+  ] (s6) at (8.15,-2.70)
+    {\begin{minipage}{6.9cm}\centering\fontsize{16}{19.5}\selectfont
+      \textbf{6}\enspace Verify the\\[-.08cm]input and output\par\end{minipage}};
+  \draw[->,PosterPurple!75] (s1) -- (s2);
+  \draw[->,PosterPurple!75] (s2) -- (s3);
+  \draw[->,PosterPurple!75] (s3.south) -- ++(0,-.28) -- (-8.15,-1.35) -- (s4.north);
+  \draw[->,PosterPurple!75] (s4) -- (s5);
+  \draw[->,PosterPurple!75] (s5) -- (s6);
+\end{tikzpicture}
+\end{center}
+
+\vspace{1.35cm}
+{\bfseries\fontsize{22}{27}\selectfont Time, as an outside observer sees it\par}
+\vspace{-.04cm}
+
+{\fontsize{15.5}{19.5}\selectfont A black edge \code{a} is an observable action, \code{tau} is internal, and a red edge is elapsed time.\par}
+
+\vspace{.20cm}
+\begin{center}
+\TTSRow{TTS 1}{assets/figures/observable-then-split-delay.pdf}\par\vspace{.16cm}
+\TTSRow{TTS 2}{assets/figures/observable-then-delay.pdf}\par\vspace{.16cm}
+\TTSRow{TTS 3}{assets/figures/delay-observable-delay.pdf}
+\end{center}
+\vspace{.06cm}
+
+In \code{TTS 1} and \code{TTS 2} the action \code{a} happens at time zero and then ten units pass. \code{tau} is not observed and does not restart the elapsed time, so the two are \textbf{equivalent}. In \code{TTS 3} ten units also pass, but \code{a} happens after five of them. Hiding applies to internal steps, not to the \emph{moment} of an observable action, so it is \textbf{not equivalent}.
+
+\vspace{1.55cm}
+{\fontsize{16}{20.5}\selectfont
+\PosterLead{Algorithm.} The procedure follows Groote and Vaandrager's partition refinement for \emph{branching} bisimulation on an \code{LTS}~[5].\par
+\PosterLead{1.} Each timed edge of duration $d$ is split into $d$ unit edges with fresh identifiers. Continuity of a \code{TTS} guarantees those intermediate instants.\par
+\PosterLead{2.} Every timed step then carries the same label \code{delay(1)}, so refinement treats time and actions uniformly until the partition is stable.\par
+\PosterLead{3.} The quotient is built, and chains that are only time are compressed into one edge of the summed duration.\par
+\vspace{.06cm}
+\PosterLead{Validation.} Test-driven development: 116 unit tests and 62 end-to-end checks. A verifier on a \emph{separate} code path rechecks the result.\par}}
