@@ -2,7 +2,7 @@
 
 A1 poster for the bachelor's project **“Weak Timed Bisimulation Reduction of Rebeca Semantic Models.”** The English source is in [`poster-en/`](poster-en/); the original Persian source remains in the repository root. A Persian README is available as [`README.fa.md`](README.fa.md).
 
-- Student: Amirparsa Moayed
+- Student: Amirparsa Mobed
 - Supervisor: Dr. Fatemeh Ghassemi
 - School of Electrical and Computer Engineering, University of Tehran
 - September 2026
